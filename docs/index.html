@@ -17,14 +17,18 @@
 
 <main>
 <section class="hero wrap">
-  <span class="badge">Windows 桌面客户端 · v0.2.R-pre · Rust / Tauri 2</span>
-  <h1>多个邮箱，一个窗口</h1>
-  <p class="lead">MailHub 把工作邮箱和个人邮箱放在同一个桌面客户端里：统一收件箱、多账号切换、IMAP/SMTP 与 OAuth2 两种接入方式，账号与邮件数据只保存在你的电脑上。当前预发布版已用 Rust / Tauri 2 重构，安装包更小（约 3.8 MB）。</p>
+  <span class="badge">Windows 桌面客户端 · 双版本：Rust 0.2.R-pre / Electron 0.2.0</span>
+  <h1>多个邮箱，一个窗口 —— 两个版本任选</h1>
+  <p class="lead">MailHub 把工作邮箱和个人邮箱放在同一个桌面客户端里：统一收件箱、多账号切换、IMAP/SMTP 与 OAuth2 两种接入方式，账号与邮件数据只保存在你的电脑上。提供 Rust / Tauri 2（0.2.R-pre，安装包约 3.8 MB）与 Electron（0.2.0，约 80 MB）两个版本，功能对齐。</p>
   <div class="cta-row">
-    <a class="btn btn-primary" href="https://github.com/LeoChannne/mailhub/releases/download/v0.2.R-pre/MailHub-0.2.R-pre-setup.exe">下载 Windows 安装包</a>
-    <a class="btn btn-ghost" href="https://github.com/LeoChannne/mailhub/tree/rust-0.2.R-pre">查看源码</a>
+    <a class="btn btn-primary" href="https://github.com/LeoChannne/mailhub/releases/download/v0.2.R-pre/MailHub-0.2.R-pre-setup.exe">下载 Rust 版（推荐 · 3.8 MB）</a>
+    <a class="btn btn-ghost" href="https://github.com/LeoChannne/mailhub/releases/download/v0.2.0/MailHub-0.2.0-setup.exe">下载 Electron 版（80 MB）</a>
   </div>
-  <p class="meta">Windows 10 / 11 · 约 3.8 MB · 安装包 MailHub-0.2.R-pre-setup.exe · MIT 许可</p>
+  <div class="cta-row" style="margin-top:8px">
+    <a class="btn btn-ghost" href="https://github.com/LeoChannne/mailhub/tree/rust-0.2.R-pre">Rust 源码</a>
+    <a class="btn btn-ghost" href="https://github.com/LeoChannne/mailhub">主线源码</a>
+  </div>
+  <p class="meta">Windows 10 / 11 · MIT 许可 · 安装包未签名（SmartScreen 点「更多信息 → 仍要运行」）</p>
   <div class="shot"><img src="assets/app-main.png" width="1320" height="840" alt="MailHub 主界面：左侧邮箱账号与文件夹，中间邮件列表，右侧邮件内容"></div>
   <div class="shot"><img src="assets/app-plugins.png" width="1320" height="840" alt="MailHub 插件管理窗口（beta）：已启用与已停用的插件、命令按钮"></div>
 </section>
@@ -36,15 +40,17 @@
     <div class="card"><div class="ico">@</div><h3>多账号集中管理</h3><p>163、126、QQ、Gmail、Outlook 等账号放在同一个侧栏，各账号的收件箱、已发送、草稿、垃圾邮件、已删除分层展示。</p></div>
     <div class="card"><div class="ico">⇄</div><h3>两种接入方式</h3><p>国内邮箱用邮箱地址加授权码即可登录；Gmail 内置 Google OAuth 凭据，点一次「开始授权」就能接入，也可以换成自己的应用。</p></div>
     <div class="card"><div class="ico">✦</div><h3>数据只在本机</h3><p>账号配置、令牌与密码用 Windows DPAPI（当前用户）加密后存放在本机用户数据目录，MailHub 不上传任何数据。</p></div>
-    <div class="card"><div class="ico">✧</div><h3>Mail Agent（beta）</h3><p>Rust 原生内置的 AI 邮件助手：用 OpenAI 兼容接口对话查邮件、总结、搜索、改标记与起草邮件；发信、移动、删除前需确认，令牌本机加密保存。</p></div>
+    <div class="card"><div class="ico">✧</div><h3>插件与 Mail Agent</h3><p>Rust 版内置 Rust 原生 Mail Agent，用 OpenAI 兼容接口对话查信、总结、起草邮件，敏感操作需确认；Electron 版支持 Node CommonJS 插件目录扩展，附带 hello-mailhub 示例插件。</p></div>
   </div>
 </section>
 
 <section class="section wrap" id="plugins">
   <h2>插件与 Mail Agent</h2>
-  <p class="sub">Rust 版内置 Rust 原生 Mail Agent，不再使用 Node.js 插件脚本，也不需要手动放置插件文件夹。</p>
+  <p class="sub">两个版本的插件机制不同：Rust 版内置原生 Mail Agent，Electron 版走 Node CommonJS 插件目录。</p>
   <div class="grid">
-    <div class="card"><div class="ico">✦</div><h3>Mail Agent</h3><p>在「插件」弹窗里配置 Base URL、AI 令牌与模型，然后直接用自然语言查信、总结、搜索与起草邮件。支持 list_accounts / list_mailboxes / list_messages / read_message / search / mark / move / delete / send 等工具，敏感操作需确认后执行。</p><p><a href="https://github.com/LeoChannne/mailhub/tree/rust-0.2.R-pre">查看 Rust 源码</a></p></div>
+    <div class="card"><div class="ico">✦</div><h3>Mail Agent · Rust 版内置</h3><p>0.2.R-pre 内置，无需另外安装。在「插件」弹窗配置 Base URL（如 https://api.openai.com/v1）、AI 令牌与模型名，即可自然语言查信、总结、搜索、改标记与起草邮件；发信/移动/删除前需确认，令牌 DPAPI 加密保存。</p><p><a href="https://github.com/LeoChannne/mailhub/tree/rust-0.2.R-pre">查看 Rust 源码</a></p></div>
+    <div class="card"><div class="ico">✧</div><h3>问候 MailHub · Electron 插件</h3><p>hello-mailhub · v0.1.0<br>示例 CommonJS 插件：注册一条命令向 MailHub 问好，并记录打开过的邮件数。放进用户数据目录 plugins 文件夹后点「重新扫描」启用。</p><p><a href="https://github.com/LeoChannne/mailhub-plugins">查看插件仓库</a></p></div>
+    <div class="card"><div class="ico">✧</div><h3>Mail Agent · Electron 插件</h3><p>mail-agent · v0.1.0<br>Electron 版插件形态，同样用 OpenAI 兼容接口对话操作邮件；令牌用系统凭据加密保存，发信/移动/删除前需确认。</p><p><a href="https://github.com/LeoChannne/mailhub-plugins">查看插件仓库</a></p></div>
   </div>
 </section>
 
@@ -52,7 +58,7 @@
   <h2>三步开始使用</h2>
   <p class="sub">下载安装包，添加账号，开始收发邮件。</p>
   <div class="steps">
-    <div class="step"><span class="num">1</span><div><strong>下载并安装</strong><p>运行 MailHub-0.2.R-pre-setup.exe，选择安装目录并创建桌面快捷方式。</p></div></div>
+    <div class="step"><span class="num">1</span><div><strong>下载并安装</strong><p>下载 Rust 版 MailHub-0.2.R-pre-setup.exe（推荐，3.8 MB）或 Electron 版 MailHub-0.2.0-setup.exe（约 80 MB），选择安装目录并创建桌面快捷方式。</p></div></div>
     <div class="step"><span class="num">2</span><div><strong>添加邮箱账号</strong><p>在「添加邮箱账号」里选择厂商：密码类邮箱填写邮箱地址与授权码；微软或 Gmail 走 OAuth2 授权。</p></div></div>
     <div class="step"><span class="num">3</span><div><strong>开始收发</strong><p>在左侧选择账号和文件夹，右侧阅读邮件，支持回复、转发、标记未读、加星标与删除。</p></div></div>
   </div>
@@ -63,7 +69,9 @@
   <details><summary>收不到邮件或登录失败怎么办？</summary><p>密码类邮箱需要在各厂商网页版的「设置 → POP3/IMAP/SMTP」里开启服务并生成授权码，用授权码而不是登录密码。</p></details>
   <details><summary>Gmail 授权提示「未验证的应用」？</summary><p>MailHub 内置的 Google 桌面应用凭据处于测试状态时，需要把 Google 账号加入测试用户才能授权，且刷新令牌 7 天后过期、需重新授权。也可以使用自己的 Google Cloud 项目凭据：在添加账号窗口展开「高级」，填入 Client ID 与 Client Secret。</p></details>
   <details><summary>MailHub 会把我的邮件传到服务器吗？</summary><p>不会。MailHub 只连接你自己的 IMAP/SMTP 服务器和 Google / Microsoft 的 OAuth 服务，没有自建服务器。</p></details>
-  <details><summary>支持哪些系统？</summary><p>目前提供 Windows 安装包（x64），需要 Windows 10 或 Windows 11。</p><details><summary>安装时被 SmartScreen 拦截？</summary><p>安装包未签名，Windows 会提示「未知发布者」。点击「更多信息」→「仍要运行」即可安装；请确认安装包来自本项目的 Release 页面。</p></details>
+  <details><summary>支持哪些系统？</summary><p>目前提供 Windows 安装包（x64），需要 Windows 10 或 Windows 11。</p></details>
+  <details><summary>两个版本可以共存吗？账号要重新添加吗？</summary><p>可以共存。Rust 版账号数据放在 %APPDATA%/MailHub/accounts-rust.json，Electron 版放在用户数据目录的 accounts.json，彼此隔离；两个版本的账号需分别添加。</p></details>
+  <details><summary>安装时被 SmartScreen 拦截？</summary><p>安装包未签名，Windows 会提示「未知发布者」。确认安装包来自本项目的 Release 页面后，点「更多信息」→「仍要运行」即可安装。</p></details>
 </section>
 </main>
 <footer class="site"><div class="wrap foot">
