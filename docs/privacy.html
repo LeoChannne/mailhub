@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私权政策 — MailHub</title>
+<meta name="description" content="MailHub 隐私权政策：我们如何处理你的邮箱账号、凭据与邮件数据。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="index.html"><span class="logo">M</span>MailHub</a>
+<nav class="nav-links"><a href="index.html#features">功能</a><a href="index.html#start">开始使用</a><a href="index.html#faq">常见问题</a><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a></nav>
+</div></header>
+
+<main class="legal wrap">
+<h1>隐私权政策</h1>
+<p class="updated">生效日期：2026 年 12 月 20 日 · 适用于 MailHub Windows 桌面客户端</p>
+
+<p>MailHub 是一款在 Windows 电脑上运行的桌面邮件客户端。它把多个邮箱账号放在同一个界面里，并直接连接邮箱服务商收发邮件。本政策说明 MailHub 会处理哪些信息、这些信息存放在哪里，以及你享有哪些权利。</p>
+
+<h2>一、我们收集哪些信息</h2>
+<p><strong>MailHub 不收集、不上传你的个人信息、邮件内容或账号凭据。</strong> MailHub 没有自建服务器，也没有统计、埋点或广告组件。你在使用过程中产生的以下信息，全部只保存在你的电脑上：</p>
+<div class="box"><ul>
+<li>你添加的邮箱账号地址、显示名称与账号配置（服务器地址、端口等）；</li>
+<li>用于登录邮箱的密码、授权码或 OAuth 刷新令牌；</li>
+<li>你在应用内设置的客户端偏好。</li>
+</ul></div>
+
+<h2>二、信息如何存放</h2>
+<p>上述信息通过 Windows DPAPI（当前 Windows 用户）加密后，保存在本机的用户数据目录（<code>%APPDATA%\MailHub</code> 下的 <code>accounts.json</code>）。MailHub 不会把这些信息传输到开发者或任何第三方服务器。</p>
+<p>邮件正文与附件由 MailHub 直接从你的邮箱服务器（IMAP/SMTP）读取，仅在本机内存与界面中展示。</p>
+
+<h2>三、网络连接</h2>
+<p>MailHub 只会连接以下地址：</p>
+<ul>
+<li>你自己配置的 IMAP / SMTP 邮件服务器；</li>
+<li>Google OAuth 授权端点（<code>accounts.google.com</code>、<code>oauth2.googleapis.com</code>、<code>mail.google.com</code>）——仅当你使用 Gmail 账号时；</li>
+<li>Microsoft 身份验证端点（<code>login.microsoftonline.com</code>）——仅当你使用 Outlook / Hotmail 账号时。</li>
+</ul>
+<p>这些连接用于登录授权与收发邮件，MailHub 不会将你的数据发送至其他地方。</p>
+
+<h2>四、第三方服务</h2>
+<p>当你使用 Gmail 或 Microsoft 账号时，授权过程由 Google 或 Microsoft 提供，并受其各自的隐私政策约束。MailHub 仅按必要范围申请权限：</p>
+<ul>
+<li>Gmail：固定使用 <code>https://mail.google.com/</code> 范围（IMAP/SMTP 登录所需的完整范围）；</li>
+<li>Microsoft：<code>IMAP.AccessAsUser.All</code>、<code>SMTP.Send</code>、<code>offline_access</code>、<code>User.Read</code>。</li>
+</ul>
+
+<h2>五、信息的删除</h2>
+<p>在 MailHub 中删除某个账号，会同时删除该账号保存在本机的配置与凭据。卸载 MailHub 或手动删除用户数据目录下的 <code>accounts.json</code>，即可清除全部本地数据。你也可以随时在 Google / Microsoft 账号的安全设置中撤销 MailHub 的授权。</p>
+
+<h2>六、儿童隐私</h2>
+<p>MailHub 面向普通用户，不以儿童为对象。我们不会主动收集儿童的个人信息。</p>
+
+<h2>七、政策更新</h2>
+<p>本政策如有变更，会更新本页面并在上方标注新的生效日期。重大变更将在项目仓库中说明。</p>
+
+<h2>八、联系我们</h2>
+<p>对本政策有任何疑问，请发邮件至 <a href="mailto:leochannne@gmail.com">leochannne@gmail.com</a>，或通过 <a href="https://github.com/leogame-loamrt/mailhub">GitHub 仓库</a> 提交 issue。</p>
+</main>
+<footer class="site"><div class="wrap foot">
+<span>© 2026 MailHub · Windows 桌面邮件客户端</span>
+<span><a href="privacy.html">隐私权政策</a> · <a href="terms.html">服务条款</a> · <a href="https://github.com/leogame-loamrt/mailhub">GitHub</a> · <a href="mailto:leochannne@gmail.com">leochannne@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
