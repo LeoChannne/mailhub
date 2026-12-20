@@ -1,0 +1,53 @@
+{
+  "name": "mailhub",
+  "version": "0.1.0",
+  "description": "MailHub - 多邮箱集中管理客户端（Windows）",
+  "main": "out/main/index.js",
+  "author": "MailHub",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "dist": "electron-vite build && electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.mailhub.desktop",
+    "productName": "MailHub",
+    "directories": { "output": "release" },
+    "files": ["out/**/*", "package.json"],
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "MailHub-${version}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  },
+  "dependencies": {
+    "imapflow": "^1.0.171",
+    "mailparser": "^3.7.2",
+    "nodemailer": "^7.0.3",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@phosphor-icons/react": "^2.1.7",
+    "@types/mailparser": "^3.4.5",
+    "@types/node": "^22.10.2",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
