@@ -1,6 +1,6 @@
 # MailHub
 
-官网：https://leogame-loamrt.github.io/mailhub/ · 隐私权政策：https://leogame-loamrt.github.io/mailhub/privacy.html · 服务条款：https://leogame-loamrt.github.io/mailhub/terms.html
+官网：https://leochannne.github.io/mailhub/ · 隐私权政策：https://leochannne.github.io/mailhub/privacy.html · 服务条款：https://leochannne.github.io/mailhub/terms.html
 
 Windows 桌面邮件客户端：多邮箱账号集中管理，支持 IMAP/SMTP 密码（授权码）与 OAuth2 两种接入方式。
 
