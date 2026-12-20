@@ -1,6 +1,6 @@
 {
   "name": "mailhub",
-  "version": "0.2.1-pre",
+  "version": "0.2.0",
   "description": "MailHub - 多邮箱集中管理客户端（Windows）",
   "main": "out/main/index.js",
   "author": "MailHub",
