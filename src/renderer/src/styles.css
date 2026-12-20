@@ -181,6 +181,7 @@ textarea {
   background: transparent;
   color: var(--muted-foreground);
   cursor: pointer;
+  -webkit-app-region: no-drag;
   transition: background 120ms ease, color 120ms ease;
 }
 
