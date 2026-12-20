@@ -1,4 +1,8 @@
-node_modules
-out
-dist
+node_modules/
+target/
+dist/
+setup/
+out/
+release/
 *.log
+.DS_Store

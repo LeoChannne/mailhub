@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; frame-src 'self' data:" />
+    <title>MailHub</title>
+  </head>
+  <body><div id="__DIAG" style="position:fixed;top:0;left:0;z-index:99999;background:#000;color:#0f0;font:14px monospace;white-space:pre-wrap;max-width:100%;padding:8px">DIAG_BOOT</div>
+<script>
+window.__d=function(m){var e=document.getElementById('__DIAG');if(e)e.textContent+='\n'+m};
+window.onerror=function(m,s,l,c){window.__d('ERR '+m+' @'+s+':'+l)};
+window.addEventListener('unhandledrejection',function(e){window.__d('REJ '+String(e.reason&&e.reason.stack||e.reason))});
+window.addEventListener('load',function(){setTimeout(function(){window.__d('loaded innerW='+innerWidth+' root='+(document.getElementById('root')?document.getElementById('root').children.length:'na'))},800)});
+</script><h1 id='probe' style='color:red;font-size:36px;position:absolute;top:60px;left:20px;z-index:9999'>PROBE_STATIC</h1><script>document.title='INLINE_'+document.readyState</script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
