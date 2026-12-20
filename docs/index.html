@@ -12,7 +12,7 @@
 <body>
 <header class="site"><div class="wrap nav">
 <a class="brand" href="index.html"><span class="logo">M</span>MailHub</a>
-<nav class="nav-links"><a href="index.html#features">功能</a><a href="index.html#start">开始使用</a><a href="index.html#faq">常见问题</a><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a></nav>
+<nav class="nav-links"><a href="index.html#features">功能</a><a href="index.html#plugins">插件</a><a href="index.html#start">开始使用</a><a href="index.html#faq">常见问题</a><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a></nav>
 </div></header>
 
 <main>
@@ -37,6 +37,15 @@
     <div class="card"><div class="ico">⇄</div><h3>两种接入方式</h3><p>国内邮箱用邮箱地址加授权码即可登录；Gmail 内置 Google OAuth 凭据，点一次「开始授权」就能接入，也可以换成自己的应用。</p></div>
     <div class="card"><div class="ico">✦</div><h3>数据只在本机</h3><p>账号配置、令牌与密码用 Windows DPAPI（当前用户）加密后存放在本机用户数据目录，MailHub 不上传任何数据。</p></div>
     <div class="card"><div class="ico">✧</div><h3>插件系统（beta）</h3><p>把插件文件夹放进用户数据目录的 plugins 目录即可扩展：注册命令、订阅邮件事件、保存自己的数据。附带 hello-mailhub 示例插件。</p></div>
+  </div>
+</section>
+
+<section class="section wrap" id="plugins">
+  <h2>插件列表</h2>
+  <p class="sub">插件按二级文件夹存放，一个插件一个文件夹。把文件夹放进用户数据目录的 plugins 目录，再在插件管理窗口点「重新扫描」即可启用。</p>
+  <div class="grid">
+    <div class="card"><div class="ico">✧</div><h3>问候 MailHub</h3><p>hello-mailhub · v0.1.0<br>示例插件：注册一条命令，向 MailHub 问个好，并记下打开过的邮件数。</p><p><a href="https://github.com/leogame-loamrt/mailhub-plugins">查看插件仓库</a></p></div>
+    <div class="card"><div class="ico">✦</div><h3>Mail Agent</h3><p>mail-agent · v0.1.0<br>用 OpenAI 兼容接口对话查邮件、总结邮件、搜索、标记、移动、删除和起草/发送邮件；令牌用系统凭据加密保存，发信/移动/删除前需确认。</p><p><a href="https://github.com/leogame-loamrt/mailhub-plugins">查看插件仓库</a></p></div>
   </div>
 </section>
 
