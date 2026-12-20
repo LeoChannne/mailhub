@@ -1,20 +1,64 @@
+/* MailHub 0.2.0pre — 中性克制、蓝色强调的设计系统（浅色 + 深色） */
+
 :root {
-  --primary: #0d9488;
-  --on-primary: #000000;
-  --secondary: #14b8a6;
-  --accent: #ea580c;
-  --background: #f0fdfa;
-  --foreground: #134e4a;
+  color-scheme: light;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --on-primary: #ffffff;
+  --accent: #2563eb;
+  --background: #f3f5f8;
+  --foreground: #1e293b;
   --card: #ffffff;
-  --muted: #e8f1f4;
+  --muted: #e9eef4;
   --muted-foreground: #475569;
-  --border: #99f6e4;
-  --border-subtle: #d7e6e8;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-subtle: #edf1f6;
   --destructive: #dc2626;
-  --ring: #0d9488;
-  --radius: 8px;
+  --destructive-bg: #fef2f2;
+  --destructive-border: #fecaca;
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
+  --ring: #2563eb;
+  --overlay: rgba(15, 23, 42, 0.32);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.22);
+  --radius: 10px;
+  --radius-sm: 8px;
+  --radius-lg: 14px;
   --titlebar-height: 40px;
-  --font: 'Inter', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  --font: 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --primary: #60a5fa;
+    --primary-hover: #93c5fd;
+    --on-primary: #0b1220;
+    --accent: #60a5fa;
+    --background: #0f172a;
+    --foreground: #e2e8f0;
+    --card: #111a2e;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --border: #263449;
+    --border-strong: #334155;
+    --border-subtle: #1c2940;
+    --destructive: #f87171;
+    --destructive-bg: #2a1717;
+    --destructive-border: #5c2626;
+    --success: #4ade80;
+    --success-bg: #0f2417;
+    --success-border: #1e4a2c;
+    --ring: #60a5fa;
+    --overlay: rgba(2, 6, 23, 0.6);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+  }
 }
 
 * {
@@ -46,9 +90,14 @@ textarea {
   color: inherit;
 }
 
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+  border-radius: 6px;
 }
 
 .app {
@@ -90,15 +139,16 @@ textarea {
   align-items: center;
   gap: 8px;
   padding: 0 10px;
-  height: 28px;
+  height: 30px;
   background: var(--muted);
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 999px;
   -webkit-app-region: no-drag;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
 .titlebar-search:focus-within {
-  border-color: var(--border);
+  border-color: var(--border-strong);
   background: var(--card);
 }
 
@@ -110,6 +160,10 @@ textarea {
   outline: none;
 }
 
+.titlebar-search input::placeholder {
+  color: var(--muted-foreground);
+}
+
 .titlebar-search svg {
   color: var(--muted-foreground);
   flex: none;
@@ -119,19 +173,24 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--muted-foreground);
   cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
 }
 
 .icon-button:hover {
   background: var(--muted);
   color: var(--foreground);
+}
+
+.icon-button:active {
+  background: var(--border);
 }
 
 .icon-button:disabled {
@@ -150,15 +209,21 @@ textarea {
   gap: 6px;
   height: 32px;
   padding: 0 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   background: var(--card);
   cursor: pointer;
   white-space: nowrap;
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
 }
 
 .button:hover:not(:disabled) {
   background: var(--muted);
+  border-color: var(--border-strong);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0.5px);
 }
 
 .button:disabled {
@@ -166,16 +231,23 @@ textarea {
   cursor: not-allowed;
 }
 
+.button-small {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
 .button-primary {
   background: var(--primary);
   border-color: var(--primary);
   color: var(--on-primary);
   font-weight: 600;
+  box-shadow: var(--shadow-sm);
 }
 
 .button-primary:hover:not(:disabled) {
-  background: var(--secondary);
-  border-color: var(--secondary);
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 .button-danger {
@@ -191,7 +263,7 @@ textarea {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 232px 360px minmax(0, 1fr);
+  grid-template-columns: 236px 380px minmax(0, 1fr);
 }
 
 /* 侧栏 */
@@ -230,7 +302,7 @@ textarea {
   width: 100%;
   padding: 6px 8px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   text-align: left;
   cursor: pointer;
@@ -271,13 +343,14 @@ textarea {
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 5px 8px 5px 26px;
+  padding: 6px 8px 6px 26px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   text-align: left;
   cursor: pointer;
   color: var(--muted-foreground);
+  transition: background 120ms ease, color 120ms ease;
 }
 
 .mailbox:hover {
@@ -289,7 +362,7 @@ textarea {
   background: var(--card);
   color: var(--foreground);
   font-weight: 600;
-  box-shadow: inset 2px 0 0 var(--primary);
+  box-shadow: var(--shadow-sm), inset 2px 0 0 var(--primary);
 }
 
 .mailbox-name {
@@ -313,6 +386,12 @@ textarea {
   text-align: center;
 }
 
+.sidebar-foot {
+  padding: 8px 12px 12px;
+  border-top: 1px solid var(--border-subtle);
+  flex: none;
+}
+
 /* 邮件列表 */
 .list {
   display: flex;
@@ -326,7 +405,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 8px 10px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border-subtle);
   flex: none;
 }
@@ -338,6 +417,7 @@ textarea {
   align-items: baseline;
   gap: 8px;
   overflow: hidden;
+  font-size: 15px;
 }
 
 .list-title strong {
@@ -357,7 +437,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   background: var(--muted);
   border-bottom: 1px solid var(--border-subtle);
   flex: none;
@@ -373,7 +453,7 @@ textarea {
   height: 28px;
   max-width: 140px;
   padding: 0 6px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--card);
 }
@@ -388,9 +468,10 @@ textarea {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
   gap: 8px;
-  padding: 10px 12px;
+  padding: 11px 12px;
   border-bottom: 1px solid var(--border-subtle);
   cursor: pointer;
+  transition: background 120ms ease;
 }
 
 .row:hover {
@@ -398,7 +479,7 @@ textarea {
 }
 
 .row.selected {
-  background: var(--muted);
+  background: color-mix(in srgb, var(--primary) 8%, var(--card));
 }
 
 .row.unread .row-subject {
@@ -493,7 +574,7 @@ textarea {
 }
 
 .state svg {
-  color: var(--border);
+  color: var(--border-strong);
 }
 
 .spinner {
@@ -521,16 +602,17 @@ textarea {
 }
 
 .reader-head {
-  padding: 16px 20px 12px;
+  padding: 18px 24px 14px;
   border-bottom: 1px solid var(--border-subtle);
   flex: none;
 }
 
 .reader-subject {
-  margin: 0 0 10px;
-  font-size: 18px;
+  margin: 0 0 12px;
+  font-size: 20px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 
@@ -586,7 +668,7 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 10px 24px;
   border-bottom: 1px solid var(--border-subtle);
   flex: none;
 }
@@ -597,7 +679,7 @@ textarea {
   gap: 6px;
   max-width: 260px;
   padding: 4px 10px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--background);
   cursor: pointer;
@@ -605,7 +687,7 @@ textarea {
 }
 
 .attachment:hover {
-  border-color: var(--border);
+  border-color: var(--border-strong);
 }
 
 .attachment span {
@@ -630,7 +712,7 @@ textarea {
 .reader-text {
   flex: 1;
   margin: 0;
-  padding: 20px;
+  padding: 20px 24px;
   overflow: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -646,7 +728,8 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(19, 78, 74, 0.28);
+  background: var(--overlay);
+  backdrop-filter: blur(2px);
 }
 
 .dialog {
@@ -656,16 +739,21 @@ textarea {
   max-width: 640px;
   max-height: 100%;
   background: var(--card);
-  border-radius: 12px;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
+}
+
+.dialog-wide {
+  max-width: 720px;
 }
 
 .dialog-head {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 16px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--border-subtle);
   flex: none;
 }
@@ -680,7 +768,7 @@ textarea {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 16px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -690,7 +778,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 16px;
+  padding: 12px 18px;
   border-top: 1px solid var(--border-subtle);
   flex: none;
 }
@@ -715,9 +803,10 @@ textarea {
 .field textarea {
   width: 100%;
   padding: 7px 10px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   background: var(--card);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
 }
 
 .field input:focus,
@@ -725,6 +814,7 @@ textarea {
 .field textarea:focus {
   border-color: var(--ring);
   outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 18%, transparent);
 }
 
 /* 复选框不参与输入框的整行铺满 */
@@ -761,7 +851,7 @@ textarea {
 
 .hint {
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--background);
   border: 1px solid var(--border);
   font-size: 12px;
@@ -770,26 +860,26 @@ textarea {
 
 .notice {
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
 }
 
 .notice-error {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  background: var(--destructive-bg);
+  border: 1px solid var(--destructive-border);
+  color: var(--destructive);
 }
 
 .notice-ok {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #166534;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success);
 }
 
 /* 高级选项：默认折叠 */
 .advanced {
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   padding: 6px 10px;
 }
 
@@ -834,9 +924,9 @@ textarea {
   align-items: center;
   gap: 8px;
   padding: 6px 16px;
-  background: #fef2f2;
-  border-bottom: 1px solid #fecaca;
-  color: #991b1b;
+  background: var(--destructive-bg);
+  border-bottom: 1px solid var(--destructive-border);
+  color: var(--destructive);
   font-size: 12px;
   flex: none;
 }
@@ -857,9 +947,9 @@ textarea {
   padding: 8px 16px;
   border-radius: 999px;
   background: var(--foreground);
-  color: #ffffff;
+  color: var(--card);
   font-size: 13px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+  box-shadow: var(--shadow-md);
 }
 
 .sr-only {
@@ -874,8 +964,175 @@ textarea {
   border: 0;
 }
 
+/* ——— 插件系统（beta） ——— */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.badge-beta {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+  color: var(--primary);
+}
+
+.badge-ok {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.plugin-dir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+}
+
+.plugin-dir code {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plugin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plugin-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plugin-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plugin-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.plugin-title strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plugin-version {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.plugin-desc {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.plugin-id {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  font-family: Consolas, 'Courier New', monospace;
+}
+
+.plugin-commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switch-track {
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  position: relative;
+  transition: background 150ms ease;
+}
+
+.switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  transition: transform 150ms ease;
+}
+
+.switch input:checked + .switch-track {
+  background: var(--primary);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(14px);
+}
+
+.switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spinner {
     animation-duration: 2.4s;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
   }
 }

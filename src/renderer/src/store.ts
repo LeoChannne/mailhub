@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { Account, Mailbox, MessageDetail, MessageSummary } from '../../shared/types'
+import type { Account, Mailbox, MessageDetail, MessageSummary, PluginInfo } from '../../shared/types'
 import { getProvider } from '../../shared/providers'
 
 export interface ComposeAttachment {
@@ -45,6 +45,9 @@ interface MailHubState {
   toast: string | null
   addOpen: boolean
   compose: ComposeDraft | null
+  plugins: PluginInfo[]
+  pluginsDir: string
+  pluginsOpen: boolean
 
   init: () => Promise<void>
   refreshMailboxes: (accountId: string) => Promise<void>
@@ -69,6 +72,12 @@ interface MailHubState {
   removeAccount: (accountId: string) => Promise<void>
   showToast: (message: string) => void
   setError: (message: string | null) => void
+  loadPlugins: () => Promise<void>
+  reloadPlugins: () => Promise<void>
+  setPluginEnabled: (id: string, enabled: boolean) => Promise<void>
+  openPluginsDir: () => Promise<void>
+  runPluginCommand: (commandId: string) => Promise<void>
+  setPluginsOpen: (open: boolean) => void
 }
 
 const PAGE_SIZE = 50
@@ -100,6 +109,9 @@ export const useMailHub = create<MailHubState>((set, get) => ({
   toast: null,
   addOpen: false,
   compose: null,
+  plugins: [],
+  pluginsDir: '',
+  pluginsOpen: false,
 
   showToast: (message) => {
     set({ toast: message })
@@ -393,4 +405,51 @@ export const useMailHub = create<MailHubState>((set, get) => ({
       set({ error: text(err) })
     }
   },
+
+  loadPlugins: async () => {
+    try {
+      const result = await window.mailhub.listPlugins()
+      set({ plugins: result.plugins, pluginsDir: result.dir })
+    } catch (err) {
+      set({ error: text(err) })
+    }
+  },
+
+  reloadPlugins: async () => {
+    try {
+      const result = await window.mailhub.reloadPlugins()
+      set({ plugins: result.plugins, pluginsDir: result.dir })
+      get().showToast('已重新扫描插件')
+    } catch (err) {
+      set({ error: text(err) })
+    }
+  },
+
+  setPluginEnabled: async (id, enabled) => {
+    try {
+      const result = await window.mailhub.setPluginEnabled(id, enabled)
+      set({ plugins: result.plugins, pluginsDir: result.dir })
+    } catch (err) {
+      set({ error: text(err) })
+    }
+  },
+
+  openPluginsDir: async () => {
+    try {
+      await window.mailhub.openPluginsDir()
+    } catch (err) {
+      set({ error: text(err) })
+    }
+  },
+
+  runPluginCommand: async (commandId) => {
+    try {
+      const result = await window.mailhub.invokePluginCommand(commandId)
+      get().showToast(result.message)
+    } catch (err) {
+      set({ error: text(err) })
+    }
+  },
+
+  setPluginsOpen: (open) => set({ pluginsOpen: open }),
 }))

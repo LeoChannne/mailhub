@@ -1,8 +1,10 @@
-import { app, BrowserWindow, shell } from 'electron'
+import { app, BrowserWindow, nativeTheme, shell } from 'electron'
 import { appendFileSync, existsSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { registerIpc } from './ipc'
 import { closeAll } from './mail/pool'
+import { initPluginHost, invokePluginCommand } from './plugins'
+import { IPC } from '../shared/types'
 
 let mainWindow: BrowserWindow | null = null
 
@@ -13,6 +15,7 @@ let mainWindow: BrowserWindow | null = null
 const capturePath = process.env.MAILHUB_CAPTURE
 const demoMode = process.env.MAILHUB_DEMO === '1'
 const captureHash = process.env.MAILHUB_HASH
+const captureCommand = process.env.MAILHUB_COMMAND
 const logPath = process.env.MAILHUB_LOG
 
 function log(message: string): void {
@@ -26,6 +29,11 @@ function log(message: string): void {
 
 // 自检模式关闭硬件加速：部分 Windows 环境 GPU 进程起不来，页面永远不出首帧
 if (capturePath) app.disableHardwareAcceleration()
+// 自检时可指定主题（MAILHUB_THEME=light|dark），平时跟随系统
+const captureTheme = process.env.MAILHUB_THEME
+if (capturePath && (captureTheme === 'light' || captureTheme === 'dark')) {
+  nativeTheme.themeSource = captureTheme
+}
 
 /**
  * 显示主窗口。
@@ -50,9 +58,9 @@ function createWindow(): void {
     // 自检窗口需要真实合成才能截到 iframe 内容：用完全透明且不可聚焦的窗口，不打扰桌面
     show: capturePath ? true : false,
     ...(capturePath ? { opacity: 0, focusable: false, skipTaskbar: true, alwaysOnTop: false } : {}),
-    backgroundColor: '#F0FDFA',
+    backgroundColor: '#F8FAFC',
     titleBarStyle: 'hidden',
-    titleBarOverlay: { color: '#F0FDFA', symbolColor: '#134E4A', height: 40 },
+    titleBarOverlay: { color: '#F8FAFC', symbolColor: '#1E293B', height: 40 },
     autoHideMenuBar: true,
     webPreferences: {
       preload,
@@ -69,6 +77,11 @@ function createWindow(): void {
       log('did-finish-load')
       try {
         await new Promise((r) => setTimeout(r, 3000))
+        if (captureCommand) {
+          const result = await invokePluginCommand(captureCommand)
+          log(`command ${captureCommand}: ${JSON.stringify(result)}`)
+          await new Promise((r) => setTimeout(r, 800))
+        }
         const image = await mainWindow!.webContents.capturePage()
         writeFileSync(capturePath, image.toPNG())
         const size = image.getSize()
@@ -150,6 +163,9 @@ if (!gotLock) {
 
   app.whenReady().then(() => {
     registerIpc(() => mainWindow)
+    void initPluginHost((event) => {
+      mainWindow?.webContents.send(IPC.pluginEvent, event)
+    })
     createWindow()
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) createWindow()

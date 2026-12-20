@@ -29,6 +29,14 @@ import {
   setFlags,
 } from './mail/service'
 import { sendMessage } from './mail/sender'
+import {
+  emitPluginEvent,
+  invokePluginCommand,
+  listPlugins,
+  openPluginsDir,
+  reloadPlugins,
+  setPluginEnabled,
+} from './plugins'
 
 type GetWindow = () => BrowserWindow | null
 
@@ -157,6 +165,7 @@ export function registerIpc(getWindow: GetWindow): void {
 
   ipcMain.handle(IPC.addAccount, (_event, input: AccountInput) => {
     const account = addAccount(input)
+    emitPluginEvent('account:added', { accountId: account.id, email: account.email, name: account.name })
     return account
   })
 
@@ -214,9 +223,18 @@ export function registerIpc(getWindow: GetWindow): void {
       }),
   )
 
-  ipcMain.handle(IPC.getMessage, (_event, q: { accountId: string; mailbox: string; uid: number }) =>
-    getMessage(q.accountId, q.mailbox, q.uid),
-  )
+  ipcMain.handle(IPC.getMessage, async (_event, q: { accountId: string; mailbox: string; uid: number }) => {
+    const detail = await getMessage(q.accountId, q.mailbox, q.uid)
+    emitPluginEvent('message:opened', {
+      accountId: q.accountId,
+      mailbox: q.mailbox,
+      uid: q.uid,
+      subject: detail.subject,
+      from: detail.from,
+      to: detail.to,
+    })
+    return detail
+  })
 
   ipcMain.handle(
     IPC.setFlags,
@@ -236,7 +254,11 @@ export function registerIpc(getWindow: GetWindow): void {
       deleteMessages(q.accountId, q.mailbox, q.uids),
   )
 
-  ipcMain.handle(IPC.sendMessage, (_event, input: SendInput) => sendMessage(input))
+  ipcMain.handle(IPC.sendMessage, async (_event, input: SendInput) => {
+    const result = await sendMessage(input)
+    emitPluginEvent('message:sent', { accountId: input.accountId, to: input.to, subject: input.subject })
+    return result
+  })
 
   ipcMain.handle(
     IPC.downloadAttachment,
@@ -249,6 +271,13 @@ export function registerIpc(getWindow: GetWindow): void {
     (_event, q: { accountId: string; keyword: string; mailboxes: string[] }) =>
       searchMessages(q.accountId, q.keyword, q.mailboxes),
   )
+
+  // 插件系统（beta）
+  ipcMain.handle(IPC.listPlugins, () => listPlugins())
+  ipcMain.handle(IPC.reloadPlugins, () => reloadPlugins())
+  ipcMain.handle(IPC.setPluginEnabled, (_event, id: string, enabled: boolean) => setPluginEnabled(id, enabled))
+  ipcMain.handle(IPC.openPluginsDir, () => openPluginsDir())
+  ipcMain.handle(IPC.invokePluginCommand, (_event, commandId: string) => invokePluginCommand(commandId))
 
   ipcMain.on(IPC.minimize, () => getWindow()?.minimize())
   ipcMain.on(IPC.maximize, () => {

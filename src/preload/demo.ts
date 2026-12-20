@@ -1,6 +1,6 @@
 import { contextBridge } from 'electron'
 import type { MailHubApi } from '../shared/api'
-import type { Account, Mailbox, MessageDetail, MessageSummary } from '../shared/types'
+import type { Account, Mailbox, MessageDetail, MessageSummary, PluginInfo, PluginListResult } from '../shared/types'
 
 /**
  * 仅供自检截图使用的假数据实现（MAILHUB_DEMO=1 时由主进程选用）。
@@ -196,6 +196,35 @@ function detailOf(message: MessageSummary): MessageDetail {
   }
 }
 
+const demoPlugins: PluginInfo[] = [
+  {
+    id: 'hello-mailhub',
+    name: '问候 MailHub',
+    version: '0.1.0',
+    description: '示例插件：注册一条命令，向 MailHub 问个好。',
+    author: 'MailHub',
+    enabled: true,
+    loaded: true,
+    commands: [{ id: 'hello-mailhub:greet', name: '打个招呼', description: '在右下角弹出一条问候提示' }],
+  },
+  {
+    id: 'unread-counter',
+    name: '未读统计',
+    version: '0.1.0',
+    description: '统计所有账号的未读邮件数量并列出来。',
+    enabled: false,
+    loaded: false,
+    commands: [{ id: 'unread-counter:count', name: '统计未读', description: '数一数现在还有多少未读邮件' }],
+  },
+]
+
+function demoPluginState(): PluginListResult {
+  return {
+    plugins: demoPlugins.map((p) => ({ ...p, commands: [...p.commands] })),
+    dir: 'C:\\Users\\Administrator\\AppData\\Roaming\\MailHub\\plugins',
+  }
+}
+
 const api: MailHubApi = {
   listAccounts: async () => accounts,
   addAccount: async (input) => ({
@@ -255,6 +284,22 @@ const api: MailHubApi = {
   sendMessage: async () => ({ ok: true, message: '已发送' }),
   downloadAttachment: async () => 'C:\\Users\\Administrator\\Downloads\\MailHub\\附件说明.pdf',
   searchMessages: async () => [],
+  listPlugins: async () => demoPluginState(),
+  reloadPlugins: async () => demoPluginState(),
+  setPluginEnabled: async (id, enabled) => {
+    const target = demoPlugins.find((p) => p.id === id)
+    if (target) {
+      target.enabled = enabled
+      target.loaded = enabled
+    }
+    return demoPluginState()
+  },
+  openPluginsDir: async () => undefined,
+  invokePluginCommand: async (commandId) => {
+    const command = demoPlugins.flatMap((p) => p.commands).find((c) => c.id === commandId)
+    return command ? { ok: true, message: `已执行：${command.name}` } : { ok: false, message: '找不到插件命令' }
+  },
+  onPluginEvent: () => () => undefined,
   minimize: () => undefined,
   maximize: () => undefined,
   close: () => undefined,

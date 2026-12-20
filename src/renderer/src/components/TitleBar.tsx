@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowsClockwiseIcon, EnvelopeSimpleIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
+import { ArrowsClockwiseIcon, EnvelopeSimpleIcon, MagnifyingGlassIcon, PuzzlePieceIcon } from '@phosphor-icons/react'
 import { useMailHub } from '../store'
 
 /** 顶栏：整条可拖动，右侧留给系统窗口控制按钮。 */
@@ -10,6 +10,7 @@ export default function TitleBar(): React.ReactElement {
   const syncing = useMailHub((s) => s.syncing)
   const selection = useMailHub((s) => s.selection)
   const refreshMailboxes = useMailHub((s) => s.refreshMailboxes)
+  const setPluginsOpen = useMailHub((s) => s.setPluginsOpen)
 
   return (
     <header className="titlebar">
@@ -50,6 +51,15 @@ export default function TitleBar(): React.ReactElement {
         }}
       >
         <ArrowsClockwiseIcon size={16} />
+      </button>
+      <button
+        type="button"
+        className="icon-button"
+        aria-label="插件管理（beta）"
+        title="插件（beta）"
+        onClick={() => setPluginsOpen(true)}
+      >
+        <PuzzlePieceIcon size={16} />
       </button>
     </header>
   )

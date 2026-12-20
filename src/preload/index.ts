@@ -12,6 +12,8 @@ import type {
   OAuthPollInput,
   OAuthPollResult,
   OAuthStartInput,
+  PluginEvent,
+  PluginListResult,
   SendInput,
   SyncResult,
 } from '../shared/types'
@@ -43,6 +45,20 @@ const api: MailHubApi = {
     ipcRenderer.invoke(IPC.downloadAttachment, { accountId, mailbox, uid, index }),
   searchMessages: (accountId: string, keyword: string, mailboxes: string[]): Promise<MessageSummary[]> =>
     ipcRenderer.invoke(IPC.searchMessages, { accountId, keyword, mailboxes }),
+  listPlugins: (): Promise<PluginListResult> => ipcRenderer.invoke(IPC.listPlugins),
+  reloadPlugins: (): Promise<PluginListResult> => ipcRenderer.invoke(IPC.reloadPlugins),
+  setPluginEnabled: (id: string, enabled: boolean): Promise<PluginListResult> =>
+    ipcRenderer.invoke(IPC.setPluginEnabled, id, enabled),
+  openPluginsDir: (): Promise<void> => ipcRenderer.invoke(IPC.openPluginsDir),
+  invokePluginCommand: (commandId: string): Promise<{ ok: boolean; message: string }> =>
+    ipcRenderer.invoke(IPC.invokePluginCommand, commandId),
+  onPluginEvent: (callback: (event: PluginEvent) => void): (() => void) => {
+    const listener = (_event: unknown, payload: PluginEvent): void => callback(payload)
+    ipcRenderer.on(IPC.pluginEvent, listener)
+    return () => {
+      ipcRenderer.removeListener(IPC.pluginEvent, listener)
+    }
+  },
   minimize: (): void => ipcRenderer.send(IPC.minimize),
   maximize: (): void => ipcRenderer.send(IPC.maximize),
   close: (): void => ipcRenderer.send(IPC.close),

@@ -201,6 +201,36 @@ export interface SyncResult {
   error?: string
 }
 
+/** 插件命令（插件注册后由界面调用） */
+export interface PluginCommandInfo {
+  id: string
+  name: string
+  description?: string
+}
+
+export interface PluginInfo {
+  id: string
+  name: string
+  version: string
+  description: string
+  author?: string
+  enabled: boolean
+  loaded: boolean
+  error?: string
+  commands: PluginCommandInfo[]
+}
+
+export interface PluginListResult {
+  plugins: PluginInfo[]
+  dir: string
+}
+
+/** 主进程推给界面的插件事件 */
+export interface PluginEvent {
+  type: 'toast' | 'changed'
+  message?: string
+}
+
 export const IPC = {
   listAccounts: 'accounts:list',
   addAccount: 'accounts:add',
@@ -222,4 +252,10 @@ export const IPC = {
   minimize: 'window:minimize',
   maximize: 'window:maximize',
   close: 'window:close',
+  listPlugins: 'plugins:list',
+  reloadPlugins: 'plugins:reload',
+  setPluginEnabled: 'plugins:setEnabled',
+  openPluginsDir: 'plugins:openDir',
+  invokePluginCommand: 'plugins:invoke',
+  pluginEvent: 'plugins:event',
 } as const

@@ -1,7 +1,5 @@
 # MailHub
 
-官网：https://leogame-loamrt.github.io/mailhub-site/ · [隐私权政策](https://leogame-loamrt.github.io/mailhub-site/privacy.html) · [服务条款](https://leogame-loamrt.github.io/mailhub-site/terms.html)
-
 Windows 桌面邮件客户端：多邮箱账号集中管理，支持 IMAP/SMTP 密码（授权码）与 OAuth2 两种接入方式。
 
 ## 开发与打包
@@ -59,6 +57,58 @@ npm run dist       # 打包 Windows 安装包到 release/
 4. 「应用注册 → 概述」复制「应用程序(客户端) ID」填进 MailHub。
 5. 账号类型按实际选择：个人 Microsoft 账号用 `consumers`，企业/学校账号用 `organizations`，不确定时用 `common`。
 6. 在 Azure 门户「企业应用程序」里把自己加为应用的用户，否则会报 AADSTS50002。
+
+## 插件系统（beta）
+
+插件放在用户数据目录的 `plugins/` 下（「插件」弹窗里能看到完整路径），每个插件一个子文件夹：
+
+```
+<userData>/plugins/hello-mailhub/
+  mailhub-plugin.json    # 清单
+  index.js               # 入口（CommonJS）
+```
+
+`mailhub-plugin.json`：
+
+```json
+{
+  "id": "hello-mailhub",
+  "name": "问候 MailHub",
+  "version": "0.1.0",
+  "description": "示例插件",
+  "author": "MailHub",
+  "main": "index.js"
+}
+```
+
+`id` / `name` / `version` 必填；`main` 默认 `index.js`，必须是插件目录内的文件。入口导出 `activate(api)` 或直接导出一个函数：
+
+```js
+module.exports = {
+  activate(api) {
+    api.commands.register({ id: 'greet', name: '打个招呼', run: () => api.toast('你好！') })
+    api.events.on('message:opened', (mail) => api.log('打开：' + mail.subject))
+  },
+}
+```
+
+`api` 提供：
+
+| 成员 | 说明 |
+| --- | --- |
+| `api.id` / `api.name` / `api.version` | 插件自身信息 |
+| `api.log(...)` | 写主进程日志 |
+| `api.toast(message)` | 在界面上弹一条提示 |
+| `api.commands.register({ id, name, description?, run })` | 注册命令，出现在「插件」弹窗里可点击执行 |
+| `api.events.on(name, handler)` | 订阅事件，返回取消函数 |
+| `api.storage.get(key)` / `api.storage.set(key, value)` | 插件的持久化 KV（存在 `plugin-data/<id>.json`） |
+| `api.mail.listAccounts()` | 读取已添加账号的 `{ id, name, email }` 列表 |
+
+目前的事件：`message:opened`（打开邮件后）、`message:sent`（发送邮件后）、`account:added`（添加账号后）。
+
+「插件」弹窗（顶栏拼图图标）可以启用/停用、重新扫描、打开插件目录、执行插件命令。示例见 `examples/plugins/hello-mailhub/`。
+
+注意：插件是本机运行的普通 Node.js 脚本，能读写本机文件，只安装你信任的插件。这是 beta 功能，API 之后可能变。
 
 ## 数据存放
 
