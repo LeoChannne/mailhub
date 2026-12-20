@@ -11,6 +11,7 @@ import type {
   OAuthPollResult,
   OAuthStartInput,
   PluginEvent,
+  PluginCommandResult,
   PluginListResult,
   SendInput,
   SyncResult,
@@ -55,6 +56,6 @@ export interface MailHubApi {
   reloadPlugins(): Promise<PluginListResult>
   setPluginEnabled(id: string, enabled: boolean): Promise<PluginListResult>
   openPluginsDir(): Promise<void>
-  invokePluginCommand(commandId: string): Promise<{ ok: boolean; message: string }>
+  invokePluginCommand(commandId: string, input?: unknown): Promise<PluginCommandResult>
   onPluginEvent(callback: (event: PluginEvent) => void): () => void
 }

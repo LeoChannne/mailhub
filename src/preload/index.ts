@@ -13,6 +13,7 @@ import type {
   OAuthPollResult,
   OAuthStartInput,
   PluginEvent,
+  PluginCommandResult,
   PluginListResult,
   SendInput,
   SyncResult,
@@ -50,8 +51,8 @@ const api: MailHubApi = {
   setPluginEnabled: (id: string, enabled: boolean): Promise<PluginListResult> =>
     ipcRenderer.invoke(IPC.setPluginEnabled, id, enabled),
   openPluginsDir: (): Promise<void> => ipcRenderer.invoke(IPC.openPluginsDir),
-  invokePluginCommand: (commandId: string): Promise<{ ok: boolean; message: string }> =>
-    ipcRenderer.invoke(IPC.invokePluginCommand, commandId),
+  invokePluginCommand: (commandId: string, input?: unknown): Promise<PluginCommandResult> =>
+    ipcRenderer.invoke(IPC.invokePluginCommand, commandId, input),
   onPluginEvent: (callback: (event: PluginEvent) => void): (() => void) => {
     const listener = (_event: unknown, payload: PluginEvent): void => callback(payload)
     ipcRenderer.on(IPC.pluginEvent, listener)

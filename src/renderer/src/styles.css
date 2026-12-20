@@ -1128,6 +1128,52 @@ textarea {
   outline-offset: 2px;
 }
 
+/* 插件命令面板：表单字段 + 输出 */
+.plugin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.plugin-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plugin-panel-head .grow {
+  flex: 1;
+}
+
+.plugin-output {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--success-border);
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.plugin-output-error {
+  border-color: var(--destructive-border);
+  background: var(--destructive-bg);
+  color: var(--destructive);
+}
+
+.plugin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spinner {
     animation-duration: 2.4s;

@@ -1,5 +1,12 @@
 import { create } from 'zustand'
-import type { Account, Mailbox, MessageDetail, MessageSummary, PluginInfo } from '../../shared/types'
+import type {
+  Account,
+  Mailbox,
+  MessageDetail,
+  MessageSummary,
+  PluginActionButton,
+  PluginInfo,
+} from '../../shared/types'
 import { getProvider } from '../../shared/providers'
 
 export interface ComposeAttachment {
@@ -27,6 +34,12 @@ export interface Selection {
   mailbox: string
 }
 
+export interface PluginCommandOutput {
+  ok: boolean
+  message: string
+  actions?: PluginActionButton[]
+}
+
 interface MailHubState {
   accounts: Account[]
   mailboxes: Record<string, Mailbox[]>
@@ -48,6 +61,7 @@ interface MailHubState {
   plugins: PluginInfo[]
   pluginsDir: string
   pluginsOpen: boolean
+  pluginOutput: PluginCommandOutput | null
 
   init: () => Promise<void>
   refreshMailboxes: (accountId: string) => Promise<void>
@@ -76,8 +90,9 @@ interface MailHubState {
   reloadPlugins: () => Promise<void>
   setPluginEnabled: (id: string, enabled: boolean) => Promise<void>
   openPluginsDir: () => Promise<void>
-  runPluginCommand: (commandId: string) => Promise<void>
+  runPluginCommand: (commandId: string, input?: unknown) => Promise<void>
   setPluginsOpen: (open: boolean) => void
+  setPluginOutput: (output: PluginCommandOutput | null) => void
 }
 
 const PAGE_SIZE = 50
@@ -112,6 +127,7 @@ export const useMailHub = create<MailHubState>((set, get) => ({
   plugins: [],
   pluginsDir: '',
   pluginsOpen: false,
+  pluginOutput: null,
 
   showToast: (message) => {
     set({ toast: message })
@@ -442,14 +458,17 @@ export const useMailHub = create<MailHubState>((set, get) => ({
     }
   },
 
-  runPluginCommand: async (commandId) => {
+  runPluginCommand: async (commandId, input) => {
     try {
-      const result = await window.mailhub.invokePluginCommand(commandId)
-      get().showToast(result.message)
+      const result = await window.mailhub.invokePluginCommand(commandId, input)
+      set({ pluginOutput: result })
+      if (!result.ok) set({ error: result.message })
     } catch (err) {
-      set({ error: text(err) })
+      const message = text(err)
+      set({ error: message, pluginOutput: { ok: false, message } })
     }
   },
 
   setPluginsOpen: (open) => set({ pluginsOpen: open }),
+  setPluginOutput: (output) => set({ pluginOutput: output }),
 }))

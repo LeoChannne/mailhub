@@ -101,14 +101,33 @@ module.exports = {
 | `api.id` / `api.name` / `api.version` | 插件自身信息 |
 | `api.log(...)` | 写主进程日志 |
 | `api.toast(message)` | 在界面上弹一条提示 |
-| `api.commands.register({ id, name, description?, run })` | 注册命令，出现在「插件」弹窗里可点击执行 |
+| `api.commands.register({ id, name, description?, interactive?, fields?, run })` | 注册命令，出现在「插件」弹窗里可点击执行；`fields` 让弹窗先显示表单，`run(input)` 收到表单值，返回字符串或 `{ ok, message, actions }`，`actions` 渲染成按钮（点击时以 `{ action: id }` 回调） |
 | `api.events.on(name, handler)` | 订阅事件，返回取消函数 |
 | `api.storage.get(key)` / `api.storage.set(key, value)` | 插件的持久化 KV（存在 `plugin-data/<id>.json`） |
+| `api.secrets.get(key)` / `api.secrets.set(key, value)` | 加密凭据（Windows DPAPI，存 `plugin-data/<id>.json` 的 `secrets` 字段，与普通 storage 分开；`set(key, null)` 删除） |
 | `api.mail.listAccounts()` | 读取已添加账号的 `{ id, name, email }` 列表 |
+| `api.mail.listMailboxes(accountId)` | 列出邮箱文件夹 |
+| `api.mail.listMessages(accountId, mailbox, { limit?, beforeUid?, search? })` | 列出邮件（IMAP UID 倒序） |
+| `api.mail.getMessage(accountId, mailbox, uid)` | 读取单封邮件详情（正文、附件元信息） |
+| `api.mail.search(accountId, keyword, mailboxes?)` | 跨邮箱关键字搜索 |
+| `api.mail.setFlags(accountId, mailbox, uids, { unread?, flagged?, answered? })` | 修改邮件标记 |
+| `api.mail.move(accountId, mailbox, uids, target)` | 移动邮件 |
+| `api.mail.delete(accountId, mailbox, uids)` | 删除邮件（默认移入废纸篓） |
+| `api.mail.send(input)` | 发送邮件（`SendInput`，返回 `{ ok, message }`） |
 
 目前的事件：`message:opened`（打开邮件后）、`message:sent`（发送邮件后）、`account:added`（添加账号后）。
 
 「插件」弹窗（顶栏拼图图标）可以启用/停用、重新扫描、打开插件目录、执行插件命令。示例见 `examples/plugins/hello-mailhub/`。
+
+### Mail Agent 示例
+
+`examples/plugins/mail-agent/` 是一个用 OpenAI 兼容接口对话操作邮件的插件：
+
+1. 把 `examples/plugins/mail-agent/` 整个文件夹复制到 `<userData>/plugins/mail-agent/`，在「插件」弹窗点「重新扫描」。
+2. 点「配置 AI」，填写 Base URL（如 `https://api.openai.com/v1`、`https://api.deepseek.com/v1`）、AI 令牌与模型名；令牌用系统凭据加密保存，不写入普通插件数据。
+3. 点「问 Mail Agent」输入自然语言，例如「看看今天有哪些未读邮件」「总结最近 5 封邮件」「帮我给张三起草一封请假邮件」。AI 可查账号/文件夹/邮件、读正文、搜索、改标记；发送、移动、删除会先生成待确认操作，点「确认发送 / 确认移动 / 确认删除」后才执行。
+
+支持的工具：`list_accounts`、`list_mailboxes`、`list_messages`、`read_message`、`search`、`mark`、`move`、`delete`、`send`。对话记录保存在插件 storage 里，可用「清空对话」清除。
 
 注意：插件是本机运行的普通 Node.js 脚本，能读写本机文件，只安装你信任的插件。这是 beta 功能，API 之后可能变。
 

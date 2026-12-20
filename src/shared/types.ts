@@ -206,6 +206,32 @@ export interface PluginCommandInfo {
   id: string
   name: string
   description?: string
+  /** 交互式命令：在对话面板里反复接收输入 */
+  interactive?: boolean
+  /** 表单字段：界面先收集这些值，再作为 input 传给命令 */
+  fields?: PluginCommandField[]
+}
+
+export interface PluginCommandField {
+  key: string
+  label: string
+  type?: 'text' | 'password' | 'url' | 'select'
+  placeholder?: string
+  required?: boolean
+  options?: { label: string; value: string }[]
+}
+
+export interface PluginActionButton {
+  id: string
+  label: string
+  danger?: boolean
+}
+
+/** 插件命令返回值；run() 可以返回字符串或 { message, actions } */
+export interface PluginCommandResult {
+  ok: boolean
+  message: string
+  actions?: PluginActionButton[]
 }
 
 export interface PluginInfo {

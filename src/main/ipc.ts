@@ -277,7 +277,9 @@ export function registerIpc(getWindow: GetWindow): void {
   ipcMain.handle(IPC.reloadPlugins, () => reloadPlugins())
   ipcMain.handle(IPC.setPluginEnabled, (_event, id: string, enabled: boolean) => setPluginEnabled(id, enabled))
   ipcMain.handle(IPC.openPluginsDir, () => openPluginsDir())
-  ipcMain.handle(IPC.invokePluginCommand, (_event, commandId: string) => invokePluginCommand(commandId))
+  ipcMain.handle(IPC.invokePluginCommand, (_event, commandId: string, input?: unknown) =>
+    invokePluginCommand(commandId, input),
+  )
 
   ipcMain.on(IPC.minimize, () => getWindow()?.minimize())
   ipcMain.on(IPC.maximize, () => {

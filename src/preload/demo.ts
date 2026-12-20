@@ -295,7 +295,7 @@ const api: MailHubApi = {
     return demoPluginState()
   },
   openPluginsDir: async () => undefined,
-  invokePluginCommand: async (commandId) => {
+  invokePluginCommand: async (commandId, _input) => {
     const command = demoPlugins.flatMap((p) => p.commands).find((c) => c.id === commandId)
     return command ? { ok: true, message: `已执行：${command.name}` } : { ok: false, message: '找不到插件命令' }
   },
